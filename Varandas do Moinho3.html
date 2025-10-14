@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varandas do Moinho - Vialonga | Empreendimento de Luxo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #0a5d36;
+            --color-secondary: #b89146;
+            --color-accent: #1e3a2c;
+            --color-light: #f8f6f2;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+        
+        .luxury-bg {
+            background: linear-gradient(135deg, rgba(10, 93, 54, 0.9) 0%, rgba(30, 58, 44, 0.85) 100%), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f8f6f2" width="1200" height="600"/><rect fill="%23e5e7eb" x="100" y="150" width="200" height="300" rx="10"/><rect fill="%23e5e7eb" x="320" y="120" width="200" height="330" rx="10"/><rect fill="%23e5e7eb" x="540" y="140" width="200" height="310" rx="10"/><rect fill="%23e5e7eb" x="760" y="130" width="200" height="320" rx="10"/><rect fill="%23e5e7eb" x="980" y="160" width="200" height="290" rx="10"/><circle fill="%230a5d36" cx="600" cy="500" r="80"/><text x="600" y="510" text-anchor="middle" fill="white" font-size="16" font-family="Arial">Varandas do Moinho</text></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .hero-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b89146' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .gold-border {
+            border: 1px solid var(--color-secondary);
+        }
+        
+        .gold-text {
+            color: var(--color-secondary);
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, var(--color-secondary) 50%, transparent 100%);
+            margin: 3rem 0;
+        }
+        
+        .luxury-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .luxury-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            z-index: 100;
+            animation: pulse 2s infinite;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-float:hover {
+            text-decoration: none;
+            color: #FFF;
+            background-color: #1ebe57;
+            transform: scale(1.1);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); }
+            50% { transform: scale(1.1); box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5); }
+            100% { transform: scale(1); box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); }
+        }
+        
+        .gallery-item {
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .gallery-thumb {
+            transition: all 0.3s ease;
+            opacity: 1;
+            border: 2px solid transparent;
+        }
+        
+        .gallery-thumb.hidden {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+        }
+        
+        .gallery-thumb.active {
+            border-color: var(--color-secondary) !important;
+        }
+        
+        .gallery-filter {
+            color: #6b7280;
+            background-color: transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-filter.active {
+            background-color: var(--color-primary);
+            color: white;
+        }
+        
+        .gallery-filter:hover {
+            background-color: rgba(184, 145, 70, 0.1);
+            color: var(--color-secondary);
+        }
+        
+        .gallery-filter.active:hover {
+            background-color: var(--color-accent);
+            color: white;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.95);
+        }
+        
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 900px;
+            max-height: 80%;
+            margin-top: 5%;
+        }
+        
+        .close {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1001;
+            transition: all 0.3s ease;
+        }
+        
+        .close:hover {
+            color: var(--color-secondary);
+        }
+        
+        #currentImage {
+            transition: transform 0.3s ease;
+            transform-origin: center;
+        }
+        
+        .zoom-1 { transform: scale(1); }
+        .zoom-2 { transform: scale(1.5); }
+        .zoom-3 { transform: scale(2); }
+        
+        .btn-luxury {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-luxury:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.6s ease;
+        }
+        
+        .btn-luxury:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(10, 93, 54, 0.3);
+        }
+        
+        .btn-luxury:hover:before {
+            left: 100%;
+        }
+        
+        .btn-outline-luxury {
+            background: transparent;
+            color: var(--color-primary);
+            padding: 12px 28px;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid var(--color-primary);
+        }
+        
+        .btn-outline-luxury:hover {
+            background: var(--color-primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(10, 93, 54, 0.2);
+        }
+        
+        .form-input {
+            border: 1px solid #e2e8f0;
+            padding: 14px 16px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(10, 93, 54, 0.1);
+            background: white;
+        }
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+        }
+        
+        .navbar-hidden {
+            transform: translateY(-100%);
+        }
+        
+        .counter-item {
+            position: relative;
+            padding: 0 20px;
+        }
+        
+        .counter-item:not(:last-child):after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 40px;
+            width: 1px;
+            background: rgba(184, 145, 70, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .counter-item:after {
+                display: none;
+            }
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 40px;
+            width: 50px;
+            height: 50px;
+            background: var(--color-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 4px 15px rgba(10, 93, 54, 0.3);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            z-index: 99;
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: var(--color-accent);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body class="font-sans">
+    <!-- Language Toggle -->
+    <div class="fixed top-4 right-4 z-50 flex space-x-2">
+        <button onclick="switchLanguage('pt')" id="btn-pt" class="bg-emerald-800 text-white px-4 py-2 rounded font-semibold flex items-center shadow-md">
+            <i class="fas fa-language mr-2"></i> PT
+        </button>
+        <button onclick="switchLanguage('en')" id="btn-en" class="bg-gray-200 text-gray-700 px-4 py-2 rounded font-semibold flex items-center shadow-md">
+            <i class="fas fa-language mr-2"></i> EN
+        </button>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold gold-text">Varandas do Moinho</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#hero" class="text-gray-700 hover:text-emerald-800 transition duration-300 font-medium">Início</a>
+                    <a href="#about" class="text-gray-700 hover:text-emerald-800 transition duration-300 font-medium">Sobre</a>
+                    <a href="#gallery" class="text-gray-700 hover:text-emerald-800 transition duration-300 font-medium">Galeria</a>
+                    <a href="#location" class="text-gray-700 hover:text-emerald-800 transition duration-300 font-medium">Localização</a>
+                    <a href="#contact" class="text-gray-700 hover:text-emerald-800 transition duration-300 font-medium">Contactos</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-6 py-4 shadow-lg">
+            <div class="flex flex-col space-y-4">
+                <a href="#hero" class="text-gray-700 hover:text-emerald-800 transition duration-300 font-medium">Início</a>
+                <a href="#about" class="text-gray-700 hover:text-emerald-800 transition duration-300 font-medium">Sobre</a>
+                <a href="#gallery" class="text-gray-700 hover:text-emerald-800 transition duration-300 font-medium">Galeria</a>
+                <a href="#location" class="text-gray-700 hover:text-emerald-800 transition duration-300 font-medium">Localização</a>
+                <a href="#contact" class="text-gray-700 hover:text-emerald-800 transition duration-300 font-medium">Contactos</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/351962323123" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp" style="margin-top: 16px;"></i>
+    </a>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="luxury-bg min-h-screen flex items-center justify-center text-white relative hero-pattern">
+        <div class="absolute inset-0 bg-black opacity-20"></div>
+        <div class="text-center max-w-5xl px-6 z-10">
+            <div class="mb-8">
+                <div class="inline-block px-4 py-2 bg-white bg-opacity-20 rounded-full backdrop-blur-sm mb-6">
+                    <span class="text-sm uppercase tracking-wider" data-pt="Empreendimento de Luxo" data-en="Luxury Development">Empreendimento de Luxo</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight" data-pt="Varandas do Moinho" data-en="Varandas do Moinho">Varandas do Moinho</h1>
+                <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto leading-relaxed" data-pt="Varandas do Moinho, um projeto diferenciador em Vialonga - Lisboa" data-en="Varandas do Moinho, a distinctive project in Vialonga - Lisbon">Varandas do Moinho, um projeto diferenciador em Vialonga - Lisboa</p>
+            </div>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6 mb-12">
+                <div class="text-3xl md:text-4xl font-bold bg-emerald-800 inline-block px-8 py-4 rounded-lg shadow-xl" data-pt="Desde 260.000€" data-en="From €260,000">Desde 260.000€</div>
+                <a href="#contact" class="btn-luxury inline-flex items-center">
+                    <span data-pt="Reserve Agora" data-en="Book Now">Reserve Agora</span>
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            
+            <!-- Features Counter -->
+            <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-2xl p-6 max-w-4xl mx-auto border border-white border-opacity-20">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="counter-item text-center">
+                        <div class="text-3xl font-bold gold-text mb-2">6</div>
+                        <div class="text-sm uppercase tracking-wider" data-pt="Prédios" data-en="Buildings">Prédios</div>
+                    </div>
+                    <div class="counter-item text-center">
+                        <div class="text-3xl font-bold gold-text mb-2">T1-T3</div>
+                        <div class="text-sm uppercase tracking-wider" data-pt="Tipologias" data-en="Typologies">Tipologias</div>
+                    </div>
+                    <div class="counter-item text-center">
+                        <div class="text-3xl font-bold gold-text mb-2">A</div>
+                        <div class="text-sm uppercase tracking-wider" data-pt="Excelência" data-en="Excellence">Excelência</div>
+                    </div>
+                    <div class="counter-item text-center">
+                        <div class="text-3xl font-bold gold-text mb-2">24h</div>
+                        <div class="text-sm uppercase tracking-wider" data-pt="Segurança" data-en="Security">Segurança</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-white text-3xl">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Description Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4" data-pt="Um Novo Conceito de Viver" data-en="A New Concept of Living">Um Novo Conceito de Viver</h2>
+                <div class="w-24 h-1 bg-emerald-800 mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 leading-relaxed max-w-3xl mx-auto" data-pt="A Panóplia Urbana elege Vialonga, na área metropolitana de Lisboa, para desenvolver o primeiro projeto moderno e diferenciador na região. Um conceito único, onde a tranquilidade e a segurança se fundem com a modernidade e elegância dos espaços, sempre em comunhão com a natureza envolvente. Um verdadeiro refúgio urbano às portas Lisboa. Seis edifícios, inseridos numa zona de construção nova já consolidada, envolvidos pelo parque natural e agraciados pela vista Tejo. Para além deste enquadramento, os edifícios serão servidos pelo espaço comercial do remodelado moinho, e pelos previstos parque infantil e complexo de campos de padel. O primeiro empreendimento em Vialonga que prima pela harmonização no local e pela distinção na estética, funcionalidade e qualidade dos materiais e espaços." data-en="Panóplia Urbana has chosen Vialonga, in the Lisbon metropolitan area, to develop the region's first modern and distinctive project. It's a unique concept where tranquility and security merge with the modernity and elegance of the spaces, all in harmony with the surrounding nature. A true urban retreat at the doorstep of Lisbon. Six buildings are set within an already established new construction area, surrounded by a natural park and graced with views of the Tagus River. In addition to this setting, the buildings will be served by a commercial space in the renovated windmill, as well as by a planned playground and a complex of padel courts. This is the first development in Vialonga that stands out for its harmonization with the location and for its distinction in aesthetics, functionality, and the quality of its materials and spaces. ">A Panóplia Urbana elege Vialonga, na área metropolitana de Lisboa, para desenvolver o primeiro projeto moderno e diferenciador na região. Um conceito único, onde a tranquilidade e a segurança se fundem com a modernidade e elegância dos espaços, sempre em comunhão com a natureza envolvente. Um verdadeiro refúgio urbano às portas Lisboa. Seis edifícios, inseridos numa zona de construção nova já consolidada, envolvidos pelo parque natural e agraciados pela vista Tejo. Para além deste enquadramento, os edifícios serão servidos pelo espaço comercial do remodelado moinho, e pelos previstos parque infantil e complexo de campos de padel. O primeiro empreendimento em Vialonga que prima pela harmonização no local e pela distinção na estética, funcionalidade e qualidade dos materiais e espaços.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="luxury-card p-8 text-center">
+                    <div class="text-emerald-800 text-4xl mb-6">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4" data-pt="Arquitetura Moderna" data-en="Modern Architecture">Arquitetura Moderna</h3>
+                    <p class="text-gray-600" data-pt="Design contemporâneo com linhas clean e materiais de alta qualidade." data-en="Contemporary design with clean lines and high-quality materials.">Design contemporâneo com linhas clean e materiais de alta qualidade.</p>
+                </div>
+                
+                <div class="luxury-card p-8 text-center">
+                    <div class="text-emerald-800 text-4xl mb-6">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4" data-pt="Áreas Verdes" data-en="Green Areas">Áreas Verdes</h3>
+                    <p class="text-gray-600" data-pt="Espaços ajardinados e de lazer para desfrutar em comunidade." data-en="Landscaped gardens and leisure areas to enjoy in community.">Espaços ajardinados e de lazer para desfrutar em comunidade.</p>
+                </div>
+                
+                <div class="luxury-card p-8 text-center">
+                    <div class="text-emerald-800 text-4xl mb-6">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4" data-pt="Segurança 24h" data-en="24/7 Security">Segurança 24h</h3>
+                    <p class="text-gray-600" data-pt="Sistema de segurança integrado para sua tranquilidade." data-en="Integrated security system for your peace of mind.">Sistema de segurança integrado para sua tranquilidade.</p>
+                </div>
+            </div>
+            
+            <div class="section-divider"></div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6" data-pt="Acabamentos de Luxo" data-en="Luxury Finishes">Acabamentos de Luxo</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed" data-pt="A harmonia perfeita entre a arquitetura inovadora e o espaço exterior.
+
+O Varandas do Moinho é um projeto diferenciador que prima pela inovação e harmonização do desenho urbano - são 72 apartamentos residenciais com design e acabamentos premium. Uma resposta às principais necessidades de quem deseja viver em apartamentos com áreas impactantes, prolongados por varandas e terraços com dimensões que lhe permitem efetivamente usufruir do espaço exterior." data-en="The perfect harmony between innovative architecture and the outdoor space. Varandas do Moinho is a distinctive project that stands out for its innovative and harmonious urban design, featuring 72 residential apartments with premium design and finishes. It's a response to the main needs of those who want to live in apartments with impressive areas, extended by balconies and terraces with dimensions that truly allow you to enjoy the outdoor space.">A harmonia perfeita entre a arquitetura inovadora e o espaço exterior. O Varandas do Moinho é um projeto diferenciador que prima pela inovação e harmonização do desenho urbano - são 72 apartamentos residenciais com design e acabamentos premium. Uma resposta às principais necessidades de quem deseja viver em apartamentos com áreas impactantes, prolongados por varandas e terraços com dimensões que lhe permitem efetivamente usufruir do espaço exterior.</p>
+                    
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-emerald-800 mr-3"></i>
+                            <span data-pt="Cozinhas totalmente equipadas" data-en="Fully equipped kitchens">Cozinhas totalmente equipadas</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-emerald-800 mr-3"></i>
+                            <span data-pt="Revestimentos em mármore" data-en="Marble coverings">Revestimentos em mármore</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-emerald-800 mr-3"></i>
+                            <span data-pt="Climatização central" data-en="Central air conditioning">Climatização central</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-emerald-800 mr-3"></i>
+                            <span data-pt="Vistas desimpedidas" data-en="Unobstructed views">Vistas desimpedidas</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="relative">
+                    <div class="luxury-card overflow-hidden">
+                        <div class="h-80 bg-gray-200 flex items-center justify-center">
+                            <svg class="w-full h-full" viewBox="0 0 800 400">
+                                <rect fill="#f8f6f2" width="800" height="400"/>
+                                <rect fill="#e5e7eb" x="100" y="120" width="600" height="160" rx="12"/>
+                                <rect fill="#d1d5db" x="140" y="150" width="120" height="100"/>
+                                <rect fill="#d1d5db" x="280" y="150" width="120" height="100"/>
+                                <rect fill="#d1d5db" x="420" y="150" width="120" height="100"/>
+                                <rect fill="#d1d5db" x="560" y="150" width="120" height="100"/>
+                                <text x="400" y="320" text-anchor="middle" fill="#6b7280" font-size="18" font-weight="bold">Vista do Interior</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 w-40 h-40 bg-emerald-800 rounded-full flex items-center justify-center text-white text-center p-4 shadow-xl">
+                        <span class="text-sm font-semibold" data-pt="Qualidade Premium" data-en="Premium Quality">Qualidade Premium</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parallax Section -->
+    <section class="py-28 bg-gray-900 text-white parallax" style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 600\"><rect fill=\"%230a5d36\" width=\"1200\" height=\"600\"/><circle fill=\"%23b89146\" cx=\"300\" cy=\"300\" r=\"100\"/><circle fill=\"%23b89146\" cx=\"600\" cy=\"200\" r=\"80\"/><circle fill=\"%23b89146\" cx=\"900\" cy=\"400\" r=\"120\"/></svg>');">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-8" data-pt="A Sua Vida com Mais Elegância" data-en="Your Life with More Elegance">A Sua Vida com Mais Elegância</h2>
+            <p class="text-xl max-w-3xl mx-auto mb-12" data-pt="Descubra o equilíbrio perfeito entre sofisticação urbana e tranquilidade residencial num dos locais mais privilegiados de Vialonga." data-en="Discover the perfect balance between urban sophistication and residential tranquility in one of the most privileged locations in Vialonga.">Descubra o equilíbrio perfeito entre sofisticação urbana e tranquilidade residencial num dos locais mais privilegiados de Vialonga.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="bg-white bg-opacity-10 p-8 rounded-xl backdrop-blur-sm border border-white border-opacity-20">
+                    <div class="text-5xl font-bold gold-text mb-4">01</div>
+                    <h3 class="text-xl font-semibold mb-4" data-pt="Conceito" data-en="Concept">Conceito</h3>
+                    <p class="text-gray-300" data-pt="A harmonia perfeita entre a arquitetura inovadora e o espaço exterior." data-en="The perfect harmony between innovative architecture and outdoor space.">A harmonia perfeita entre a arquitetura inovadora e o espaço exterior.</p>
+                </div>
+                
+                <div class="bg-white bg-opacity-10 p-8 rounded-xl backdrop-blur-sm border border-white border-opacity-20">
+                    <div class="text-5xl font-bold gold-text mb-4">02</div>
+                    <h3 class="text-xl font-semibold mb-4" data-pt="Localização" data-en="Location">Localização</h3>
+                    <p class="text-gray-300" data-pt="Residências distintas em plena natureza com vistas desafogadas para o rio Tejo." data-en="Distinctive residences in the midst of nature with unobstructed views of the Tagus River.">Residências distintas em plena natureza com vistas desafogadas para o rio Tejo.</p>
+                </div>
+                
+                <div class="bg-white bg-opacity-10 p-8 rounded-xl backdrop-blur-sm border border-white border-opacity-20">
+                    <div class="text-5xl font-bold gold-text mb-4">03</div>
+                    <h3 class="text-xl font-semibold mb-4" data-pt="Qualidade" data-en="Quality">Qualidade</h3>
+                    <p class="text-gray-300" data-pt="No empreendimento encontramos 72 apartamentos residenciais com design e acabamentos premium." data-en="In the development we find 72 residential apartments with premium design and finishes.">No empreendimento encontramos 72 apartamentos residenciais com design e acabamentos premium.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Gallery Section -->
+<section id="gallery" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-6">
+        <!-- Title -->
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4" data-pt="Galeria de Imagens" data-en="Image Gallery">
+                Galeria de Imagens
+            </h2>
+            <div class="w-24 h-1 bg-emerald-800 mx-auto mb-6"></div>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto" data-pt="Explore os espaços e acabamentos que tornam o Varandas do Moinho num empreendimento único." data-en="Explore the spaces and finishes that make Varandas do Moinho a unique development.">
+                Explore os espaços e acabamentos que tornam o Varandas do Moinho num empreendimento único.
+            </p>
+        </div>
+
+        <!-- Main Gallery Display -->
+        <div class="mb-12 relative overflow-hidden rounded-lg mx-auto max-w-[700px]">
+            <div id="mainGalleryImage" class="w-full h-96 flex items-center justify-center rounded-lg overflow-hidden">
+                <img id="currentImage" src="https://ik.imagekit.io/ij9blp5q7/Fachada.png?updatedAt=1758223222533" alt="Fachada Principal" class="w-full h-full object-cover rounded-lg">
+            </div>
+
+            <!-- Navigation Arrows -->
+            <button onclick="previousImage()" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-75 transition duration-300 shadow-md">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button onclick="nextImage()" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-75 transition duration-300 shadow-md">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <!-- Image Counter -->
+            <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-black bg-opacity-50 text-white px-4 py-2 rounded-full">
+                <span id="imageCounter">1 / 11</span>
+            </div>
+        </div>
+
+        <!-- Thumbnail Gallery -->
+        <div class="grid grid-cols-3 md:grid-cols-6 lg:grid-cols-9 gap-4 max-w-[700px] mx-auto">
+            <img class="gallery-thumb cursor-pointer rounded-lg" data-index="0" src="https://ik.imagekit.io/ij9blp5q7/Fachada.png?updatedAt=1758223222533" onclick="showImage(0)">
+            <img class="gallery-thumb cursor-pointer rounded-lg" data-index="1" src="https://ik.imagekit.io/ij9blp5q7/Foto%201?updatedAt=1758222856311" onclick="showImage(1)">
+            <img class="gallery-thumb cursor-pointer rounded-lg" data-index="2" src="https://ik.imagekit.io/ij9blp5q7/Foto%2014.png?updatedAt=1758222861118" onclick="showImage(2)">
+            <img class="gallery-thumb cursor-pointer rounded-lg" data-index="3" src="https://ik.imagekit.io/ij9blp5q7/Foto%2013.png?updatedAt=1758222861115" onclick="showImage(3)">
+            <img class="gallery-thumb cursor-pointer rounded-lg" data-index="4" src="https://ik.imagekit.io/ij9blp5q7/Foto%205.png?updatedAt=1758222856312" onclick="showImage(4)">
+            <img class="gallery-thumb cursor-pointer rounded-lg" data-index="5" src="https://ik.imagekit.io/ij9blp5q7/Foto%2011.png?updatedAt=1758222859842" onclick="showImage(5)">
+            <img class="gallery-thumb cursor-pointer rounded-lg" data-index="6" src="https://ik.imagekit.io/ij9blp5q7/Foto%202.png?updatedAt=1758222855628" onclick="showImage(6)">
+            <img class="gallery-thumb cursor-pointer rounded-lg" data-index="7" src="https://ik.imagekit.io/ij9blp5q7/Foto%206.png?updatedAt=1758222856239" onclick="showImage(7)">
+            <img class="gallery-thumb cursor-pointer rounded-lg" data-index="8" src="https://ik.imagekit.io/ij9blp5q7/Foto%207.png?updatedAt=1758222855973" onclick="showImage(8)">
+            <img class="gallery-thumb cursor-pointer rounded-lg" data-index="9" src="https://ik.imagekit.io/ij9blp5q7/Foto%2010.png?updatedAt=1758222859163" onclick="showImage(9)">
+            <img class="gallery-thumb cursor-pointer rounded-lg" data-index="10" src="https://ik.imagekit.io/ij9blp5q7/Foto%2019.png?updatedAt=1758222864642" onclick="showImage(10)">
+        </div>
+    </div>
+</section>
+
+<!-- CSS -->
+<style>
+#mainGalleryImage {
+    width: 100%;
+    max-width: 700px;
+    height: 384px; /* fixa altura */
+    overflow: hidden;
+    border-radius: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+}
+#mainGalleryImage img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    border-radius: 1rem;
+    transition: all 0.3s;
+}
+.gallery-thumb {
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+}
+</style>
+
+<!-- JS -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const images = [
+        "https://ik.imagekit.io/ij9blp5q7/Fachada.png?updatedAt=1758223222533",
+        "https://ik.imagekit.io/ij9blp5q7/Foto%201?updatedAt=1758222856311",
+        "https://ik.imagekit.io/ij9blp5q7/Foto%2014.png?updatedAt=1758222861118",
+        "https://ik.imagekit.io/ij9blp5q7/Foto%2013.png?updatedAt=1758222861115",
+        "https://ik.imagekit.io/ij9blp5q7/Foto%205.png?updatedAt=1758222856312",
+        "https://ik.imagekit.io/ij9blp5q7/Foto%2011.png?updatedAt=1758222859842",
+        "https://ik.imagekit.io/ij9blp5q7/Foto%202.png?updatedAt=1758222855628",
+        "https://ik.imagekit.io/ij9blp5q7/Foto%206.png?updatedAt=1758222856239",
+        "https://ik.imagekit.io/ij9blp5q7/Foto%207.png?updatedAt=1758222855973",
+        "https://ik.imagekit.io/ij9blp5q7/Foto%2010.png?updatedAt=1758222859163",
+        "https://ik.imagekit.io/ij9blp5q7/Foto%2019.png?updatedAt=1758222864642"
+    ];
+
+    let currentIndex = 0;
+    const mainImage = document.getElementById('currentImage');
+    const imageCounter = document.getElementById('imageCounter');
+    const thumbs = document.querySelectorAll('.gallery-thumb');
+
+    function showImage(index) {
+        currentIndex = index;
+        mainImage.src = images[index];
+        imageCounter.innerText = `${index+1} / ${images.length}`;
+        thumbs.forEach((thumb, i) => {
+            thumb.classList.toggle('ring-4', i === index); // marca thumbnail ativo
+            thumb.classList.toggle('ring-emerald-600', i === index);
+        });
+    }
+
+    function nextImage() { 
+        showImage((currentIndex + 1) % images.length);
+    }
+    function previousImage() { 
+        showImage((currentIndex - 1 + images.length) % images.length);
+    }
+
+    // Eventos dos botões
+    document.querySelectorAll('[onclick="nextImage()"]').forEach(btn => btn.onclick = nextImage);
+    document.querySelectorAll('[onclick="previousImage()"]').forEach(btn => btn.onclick = previousImage);
+
+    // Inicializa
+    showImage(0);
+
+    // Avanço automático
+    setInterval(nextImage, 5000);
+});
+</script>
+
+    <!-- Fullscreen Modal -->
+    <div id="fullscreenModal" class="modal">
+        <span class="close" onclick="closeFullscreen()">&times;</span>
+        <div class="modal-content flex items-center justify-center">
+            <div id="fullscreenContent" class="max-w-full max-h-full"></div>
+        </div>
+        <button onclick="previousImage()" class="absolute left-8 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-4 rounded-full hover:bg-opacity-75 transition duration-300 text-xl shadow-md">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button onclick="nextImage()" class="absolute right-8 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-4 rounded-full hover:bg-opacity-75 transition duration-300 text-xl shadow-md">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- Video Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4" data-pt="Conheça o Empreendimento" data-en="Discover the Development">Conheça o Empreendimento</h2>
+                <div class="w-24 h-1 bg-emerald-800 mx-auto mb-12"></div>
+                
+                <div class="luxury-card overflow-hidden shadow-xl">
+                    <div class="bg-gray-800 aspect-video flex items-center justify-center relative cursor-pointer" onclick="playVideo()">
+                        <div class="text-center text-white z-10">
+                            <i class="fas fa-play-circle text-6xl mb-4 text-emerald-400"></i>
+                            <p class="text-xl" data-pt="Vídeo do Empreendimento" data-en="Development Video">Vídeo do Empreendimento</p>
+                            <p class="text-sm mt-2 opacity-75" data-pt="Clique para reproduzir" data-en="Click to play">Clique para reproduzir</p>
+                        </div>
+                        <div class="relative w-full h-[400px] overflow-hidden rounded-2xl shadow-lg">
+    <iframe class="absolute inset-0 w-full h-full"
+        src="https://www.youtube.com/embed/aPFvL9VNY8M?start=6&autoplay=1&mute=1&loop=1&playlist=aPFvL9VNY8M"
+        title="YouTube video"
+        frameborder="0"
+        allow="autoplay; fullscreen"
+        allowfullscreen>
+    </iframe>
+</div>
+
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4" data-pt="Localização Privilegiada" data-en="Prime Location">Localização Privilegiada</h2>
+                <div class="w-24 h-1 bg-emerald-800 mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto" data-pt="Situado em Vialonga, o Varandas do Moinho beneficia de uma localização estratégica com excelentes acessos e proximidade a todos os serviços." data-en="Located in Vialonga, Varandas do Moinho benefits from a strategic location with excellent access and proximity to all services.">Situado em Vialonga, o Varandas do Moinho beneficia de uma localização estratégica com excelentes acessos e proximidade a todos os serviços.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6" data-pt="Vialonga - O Melhor de Dois Mundos" data-en="Vialonga - The Best of Both Worlds">Vialonga - O Melhor de Dois Mundos</h3>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center p-4 luxury-card">
+                            <div class="bg-emerald-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-map-marker-alt text-emerald-800"></i>
+                            </div>
+                            <span data-pt="15 minutos do centro de Lisboa" data-en="15 minutes from Lisbon center">15 minutos do centro de Lisboa</span>
+                        </div>
+                        <div class="flex items-center p-4 luxury-card">
+                            <div class="bg-emerald-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-train text-emerald-800"></i>
+                            </div>
+                            <span data-pt="Estação ferroviária a 5 minutos" data-en="Train station 5 minutes away">Estação ferroviária a 5 minutos</span>
+                        </div>
+                        <div class="flex items-center p-4 luxury-card">
+                            <div class="bg-emerald-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-shopping-cart text-emerald-800"></i>
+                            </div>
+                            <span data-pt="Centros comerciais nas proximidades" data-en="Shopping centers nearby">Centros comerciais nas proximidades</span>
+                        </div>
+                        <div class="flex items-center p-4 luxury-card">
+                            <div class="bg-emerald-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-graduation-cap text-emerald-800"></i>
+                            </div>
+                            <span data-pt="Escolas e universidades de qualidade" data-en="Quality schools and universities">Escolas e universidades de qualidade</span>
+                        </div>
+                        <div class="flex items-center p-4 luxury-card">
+                            <div class="bg-emerald-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-hospital text-emerald-800"></i>
+                            </div>
+                            <span data-pt="Serviços de saúde completos" data-en="Complete health services">Serviços de saúde completos</span>
+                        </div>
+                    </div>
+                   <div class="max-w-4xl mx-auto text-center">
+  <!-- Botão -->
+  <button onclick="document.getElementById('mapFrame').classList.toggle('hidden')" 
+          class="btn-outline-luxury inline-flex items-center">
+    <i class="fas fa-map-marked-alt mr-2"></i>
+    <span data-pt="Ver no Google Maps" data-en="View on Google Maps">Ver no Google Maps</span>
+  </button>
+
+  <!-- Mapa escondido -->
+  <div id="mapFrame" class="hidden mt-6">
+    <iframe 
+      src="https://www.google.com/maps/d/u/0/embed?mid=13-FIHWLBCzuow1GR3oglnnKOBvrtTN8&ehbc=2E312F" 
+      width="640" 
+      height="480"
+      class="mx-auto rounded-2xl shadow-lg border-2 border-emerald-700">
+    </iframe>
+  </div>
+</div>
+
+                    </a>
+                </div>
+                <div class="luxury-card overflow-hidden">
+                    <div class="h-96 bg-gray-300 flex items-center justify-center">
+                        <svg viewBox="0 0 800 400" class="w-full h-full">
+                            <rect fill="#f8f6f2" width="800" height="400"/>
+                            <rect fill="#0a5d36" x="0" y="0" width="800" height="60"/>
+                            <text x="400" y="35" text-anchor="middle" fill="white" font-size="18" font-weight="bold">Vialonga</text>
+                            <circle fill="#b89146" cx="400" cy="200" r="12" stroke="white" stroke-width="3"/>
+                            <text x="400" y="240" text-anchor="middle" fill="#b89146" font-size="16" font-weight="bold">Varandas do Moinho</text>
+                            <rect fill="#3b82f6" x="100" y="300" width="100" height="25" rx="3"/>
+                            <text x="150" y="317" text-anchor="middle" fill="white" font-size="12">Estação</text>
+                            <rect fill="#f59e0b" x="600" y="150" width="100" height="25" rx="3"/>
+                            <text x="650" y="167" text-anchor="middle" fill="white" font-size="12">Shopping</text>
+                            <rect fill="#10b981" x="300" y="320" width="120" height="25" rx="3"/>
+                            <text x="360" y="337" text-anchor="middle" fill="white" font-size="12">Centro Lisboa</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+<section class="py-20 px-4">
+  <div class="max-w-4xl mx-auto text-center">
+    <div class="inline-block border-2 border-yellow-600 bg-white/70 rounded-xl shadow-md px-6 py-4">
+      <p id="constructionInfo"
+         class="text-lg md:text-xl text-gray-800 leading-relaxed font-bold"
+         data-pt="🔑 2ª Fase - Previsão Conclusão em Maio/ Junho de 2026"
+         data-en="🔑 Expected completion: second half of 2026">
+         🔑 2ª Fase - Previsão Conclusão em Maio/ Junho de 2026
+      </p>
+    </div>
+  </div>
+</section>
+
+    <!-- Lead Form Section -->
+    <section id="contact" class="py-20 bg-emerald-800">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center text-white mb-16">
+                    <h2 class="text-4xl font-bold mb-6" data-pt="Interessado?" data-en="Interested?">Interessado?</h2>
+                    <p class="text-xl mb-8 max-w-2xl mx-auto" data-pt="Deixe os seus dados e receba a Tabela de Preços Exclusiva Varandas do Moinho" data-en="Share your details to access the Exclusive Price List for Varandas do Moinho">Deixe os seus dados e receba a Tabela de Preços Exclusiva Varandas do Moinho</p>
+                </div>
+                
+                <div class="luxury-card p-8 md:p-12">
+                    <form class="text-gray-800" onsubmit="submitForm(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2" data-pt="Nome Completo" data-en="Full Name">Nome Completo</label>
+                                <input type="text" placeholder="Seu nome completo" data-placeholder-pt="Seu nome completo" data-placeholder-en="Your full name" class="form-input w-full" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2" data-pt="Email" data-en="Email">Email</label>
+                                <input type="email" placeholder="seu@email.com" data-placeholder-pt="seu@email.com" data-placeholder-en="your@email.com" class="form-input w-full" required>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2" data-pt="Telefone" data-en="Phone">Telefone</label>
+                                <input type="tel" placeholder="+351 123 456 789" data-placeholder-pt="+351 123 456 789" data-placeholder-en="+351 123 456 789" class="form-input w-full" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2" data-pt="Interesse" data-en="Interest">Interesse</label>
+                                <select class="form-input w-full" required>
+                                    <option value="" data-pt="Selecionar opção" data-en="Select option">Selecionar opção</option>
+                                    <option value="T1" data-pt="Apartamento T1" data-en="1 Bedroom Apartment">Apartamento T1</option>
+                                    <option value="T2" data-pt="Apartamento T2" data-en="2 Bedroom Apartment">Apartamento T2</option>
+                                    <option value="T3" data-pt="Apartamento T3" data-en="3 Bedroom Apartment">Apartamento T3</option>
+                                    <option value="info" data-pt="Informações Gerais" data-en="General Information">Informações Gerais</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium mb-2" data-pt="Mensagem (opcional)" data-en="Message (optional)">Mensagem (opcional)</label>
+                            <textarea rows="4" placeholder="Escreva aqui a sua mensagem..." data-placeholder-pt="Escreva aqui a sua mensagem..." data-placeholder-en="Write your message here..." class="form-input w-full"></textarea>
+                        </div>
+                        <button type="submit" class="btn-luxury w-full text-lg py-4">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            <span data-pt="Enviar Pedido" data-en="Send Request">Enviar Pedido</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold mb-6 gold-text" data-pt="Varandas do Moinho" data-en="Varandas do Moinho">Varandas do Moinho</h3>
+                <p class="text-lg text-gray-400 max-w-2xl mx-auto" data-pt="NATURALMENTE EXCLUSIVO. NATURALMENTE SOFISTICADO. NATURALMENTE VARANDAS DO MOINHO." data-en="Naturally Exclusive. Naturally Sophisticated.">NATURALMENTE EXCLUSIVO. NATURALMENTE SOFISTICADO.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h4 class="text-xl font-semibold mb-6 gold-text" data-pt="Contactos" data-en="Contacts">Contactos</h4>
+                    <div class="space-y-4">
+                        <p class="flex items-center">
+                            <i class="fas fa-phone text-emerald-400 mr-3"></i> 
+                            +351 962 323 123
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fab fa-whatsapp text-emerald-400 mr-3"></i> 
+                            +351 962 323 123
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-envelope text-emerald-400 mr-3"></i> 
+                            sifreire@remax.pt
+                        </p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-semibold mb-6 gold-text" data-pt="Horário" data-en="Schedule">Horário</h4>
+                    <div class="space-y-2">
+                        <p data-pt="Segunda a Sexta: 9h-18h" data-en="Monday to Friday: 9am-6pm">Segunda a Sexta: 9h-18h</p>
+                      </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-semibold mb-6 gold-text" data-pt="Siga-nos" data-en="Follow Us">Siga-nos</h4>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-2xl hover:text-emerald-400 transition duration-300">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-2xl hover:text-emerald-400 transition duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-2xl hover:text-emerald-400 transition duration-300">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-2xl hover:text-emerald-400 transition duration-300">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-semibold mb-6 gold-text" data-pt="Localização" data-en="Location">Localização</h4>
+                    <p data-pt="Vialonga, Portugal" data-en="Vialonga, Portugal">Vialonga, Portugal</p>
+                    <p class="text-emerald-400 font-semibold mt-4 text-lg" data-pt="Escritório: Calçada da Rinchoa, 4B, Rio de Mouro" data-en=" Office: Calçada da Rinchoa, 4B, Rio de Mouro"> Escritório: Calçada da Rinchoa, 4B, Rio de Mouro</p>
+                </div>
+            </div>
+  <div class="border-t border-gray-700 pt-8 text-center">
+    <p class="text-gray-400" data-en="2025 VARANDAS DO MOINHO">
+        &copy; 2025 VARANDAS DO MOINHO<br>
+        REMAX + GRUPO VANTAGEM
+    </p>
+</div>
+
+
+</div>
+        </div>
+    </footer>
+
+    <script>
+        let currentLanguage = 'pt';
+        let lastScrollTop = 0;
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Update button styles
+            document.getElementById('btn-pt').className = lang === 'pt' ? 
+                'bg-emerald-800 text-white px-4 py-2 rounded font-semibold flex items-center shadow-md' : 
+                'bg-gray-200 text-gray-700 px-4 py-2 rounded font-semibold flex items-center shadow-md';
+            document.getElementById('btn-en').className = lang === 'en' ? 
+                'bg-emerald-800 text-white px-4 py-2 rounded font-semibold flex items-center shadow-md' : 
+                'bg-gray-200 text-gray-700 px-4 py-2 rounded font-semibold flex items-center shadow-md';
+            
+            // Update all text elements
+            const elements = document.querySelectorAll('[data-pt][data-en]');
+            elements.forEach(element => {
+                if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                    element.placeholder = element.getAttribute('data-placeholder-' + lang);
+                } else if (element.tagName === 'OPTION') {
+                    element.textContent = element.getAttribute('data-' + lang);
+                } else {
+                    element.textContent = element.getAttribute('data-' + lang);
+                }
+            });
+            
+            // Update HTML lang attribute
+            document.documentElement.lang = lang;
+        }
+        
+        let currentImageIndex = 0;
+        let currentZoom = 1;
+        let filteredImages = [];
+        
+        const galleryImages = [
+            {
+                category: 'exterior',
+                title: { pt: 'Fachada Principal', en: 'Main Facade' },
+                svg: `<rect fill="#f8f6f2" width="800" height="400"/><rect fill="#e5e7eb" x="100" y="120" width="600" height="160" rx="12"/><rect fill="#d1d5db" x="140" y="150" width="120" height="100"/><rect fill="#d1d5db" x="280" y="150" width="120" height="100"/><rect fill="#d1d5db" x="420" y="150" width="120" height="100"/><rect fill="#d1d5db" x="560" y="150" width="120" height="100"/><text x="400" y="320" text-anchor="middle" fill="#6b7280" font-size="18" font-weight="bold">Fachada Principal</text>`
+            },
+            {
+                category: 'interior',
+                title: { pt: 'Interior Moderno', en: 'Modern Interior' },
+                svg: `<rect fill="#f3f4f6" width="800" height="400"/><rect fill="#e5e7eb" x="40" y="100" width="720" height="200" rx="12"/><rect fill="#d1d5db" x="80" y="140" width="240" height="120"/><rect fill="#d1d5db" x="360" y="140" width="160" height="120"/><rect fill="#d1d5db" x="560" y="140" width="160" height="120"/><circle fill="#0a5d36" cx="640" cy="300" r="30"/><text x="400" y="350" text-anchor="middle" fill="#6b7280" font-size="18" font-weight="bold">Interior Moderno</text>`
+            },
+            {
+                category: 'amenities',
+                title: { pt: 'Áreas Verdes', en: 'Green Areas' },
+                svg: `<rect fill="#ecfdf5" width="800" height="400"/><rect fill="#d1fae5" x="0" y="300" width="800" height="100"/><circle fill="#0a5d36" cx="200" cy="200" r="50"/><circle fill="#10b981" cx="400" cy="160" r="40"/><circle fill="#34d399" cx="600" cy="180" r="35"/><rect fill="#6b7280" x="300" y="320" width="200" height="60" rx="8"/><text x="400" y="380" text-anchor="middle" fill="#6b7280" font-size="18" font-weight="bold">Áreas Verdes</text>`
+            },
+            {
+                category: 'amenities',
+                title: { pt: 'Piscina', en: 'Swimming Pool' },
+                svg: `<rect fill="#eff6ff" width="800" height="400"/><rect fill="#dbeafe" x="100" y="150" width="600" height="150" rx="12"/><circle fill="#3b82f6" cx="400" cy="225" r="50"/><rect fill="#93c5fd" x="160" y="190" width="80" height="70"/><rect fill="#93c5fd" x="560" y="190" width="80" height="70"/><text x="400" y="350" text-anchor="middle" fill="#6b7280" font-size="18" font-weight="bold">Piscina</text>`
+            },
+            {
+                category: 'amenities',
+                title: { pt: 'Ginásio', en: 'Gym' },
+                svg: `<rect fill="#fef3c7" width="800" height="400"/><rect fill="#fbbf24" x="200" y="120" width="400" height="160" rx="12"/><rect fill="#f59e0b" x="240" y="150" width="60" height="100"/><rect fill="#f59e0b" x="340" y="150" width="60" height="100"/><rect fill="#f59e0b" x="440" y="150" width="60" height="100"/><rect fill="#f59e0b" x="540" y="150" width="60" height="100"/><text x="400" y="320" text-anchor="middle" fill="#6b7280" font-size="18" font-weight="bold">Ginásio</text>`
+            },
+            {
+                category: 'exterior',
+                title: { pt: 'Vista Panorâmica', en: 'Panoramic View' },
+                svg: `<rect fill="#f0f9ff" width="800" height="400"/><rect fill="#0ea5e9" x="0" y="350" width="800" height="50"/><rect fill="#e0e7ff" x="100" y="80" width="600" height="220" rx="12"/><rect fill="#8b5cf6" x="160" y="120" width="120" height="140"/><rect fill="#8b5cf6" x="320" y="120" width="120" height="140"/><rect fill="#8b5cf6" x="480" y="120" width="120" height="140"/><text x="400" y="380" text-anchor="middle" fill="#6b7280" font-size="18" font-weight="bold">Vista Panorâmica</text>`
+            },
+            {
+                category: 'interior',
+                title: { pt: 'Sala de Estar', en: 'Living Room' },
+                svg: `<rect fill="#fef2f2" width="800" height="400"/><rect fill="#fecaca" x="100" y="120" width="600" height="160" rx="12"/><rect fill="#f87171" x="160" y="160" width="160" height="80"/><rect fill="#f87171" x="360" y="160" width="160" height="80"/><rect fill="#f87171" x="560" y="160" width="160" height="80"/><text x="400" y="320" text-anchor="middle" fill="#6b7280" font-size="18" font-weight="bold">Sala de Estar</text>`
+            },
+            {
+                category: 'exterior',
+                title: { pt: 'Jardim Central', en: 'Central Garden' },
+                svg: `<rect fill="#f0fdf4" width="800" height="400"/><rect fill="#bbf7d0" x="0" y="300" width="800" height="100"/><rect fill="#4ade80" x="200" y="150" width="400" height="120" rx="12"/><circle fill="#22c55e" cx="400" cy="210" r="60"/><text x="400" y="370" text-anchor="middle" fill="#6b7280" font-size="18" font-weight="bold">Jardim Central</text>`
+            },
+            {
+                category: 'interior',
+                title: { pt: 'Cozinha Moderna', en: 'Modern Kitchen' },
+                svg: `<rect fill="#fffbeb" width="800" height="400"/><rect fill="#fed7aa" x="100" y="120" width="600" height="160" rx="12"/><rect fill="#fb923c" x="160" y="160" width="120" height="80"/><rect fill="#fb923c" x="320" y="160" width="120" height="80"/><rect fill="#fb923c" x="480" y="160" width="120" height="80"/><rect fill="#fb923c" x="640" y="160" width="120" height="80"/><text x="400" y="320" text-anchor="middle" fill="#6b7280" font-size="18" font-weight="bold">Cozinha Moderna</text>`
+            }
+        ];
+        
+        function initializeGallery() {
+            filteredImages = [...galleryImages];
+            showImage(0);
+        }
+        
+        function filterGallery(category) {
+            // Update filter buttons
+            document.querySelectorAll('.gallery-filter').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Filter images
+            if (category === 'all') {
+                filteredImages = [...galleryImages];
+            } else {
+                filteredImages = galleryImages.filter(img => img.category === category);
+            }
+            
+            // Update thumbnails visibility
+            const thumbs = document.querySelectorAll('.gallery-thumb');
+            thumbs.forEach((thumb, index) => {
+                const imageCategory = galleryImages[index].category;
+                if (category === 'all' || imageCategory === category) {
+                    thumb.classList.remove('hidden');
+                } else {
+                    thumb.classList.add('hidden');
+                }
+            });
+            
+            // Show first image of filtered category
+            if (filteredImages.length > 0) {
+                const firstFilteredIndex = galleryImages.findIndex(img => img === filteredImages[0]);
+                showImage(firstFilteredIndex);
+            }
+        }
+        
+        function showImage(index) {
+            currentImageIndex = index;
+            const image = galleryImages[index];
+            
+            // Update main image
+            const currentImageEl = document.getElementById('currentImage');
+            currentImageEl.innerHTML = image.svg;
+            
+            // Update counter
+            const totalVisible = document.querySelectorAll('.gallery-thumb:not(.hidden)').length;
+            const currentVisible = Array.from(document.querySelectorAll('.gallery-thumb:not(.hidden)')).findIndex(thumb => 
+                parseInt(thumb.dataset.index) === index
+            ) + 1;
+            document.getElementById('imageCounter').textContent = `${currentVisible} / ${totalVisible}`;
+            
+            // Update thumbnail selection
+            document.querySelectorAll('.gallery-thumb').forEach(thumb => {
+                thumb.classList.remove('active');
+            });
+            
+            const activeThumb = document.querySelector(`[data-index="${index}"]`);
+            if (activeThumb) {
+                activeThumb.classList.add('active');
+            }
+            
+            // Reset zoom
+            currentZoom = 1;
+            currentImageEl.className = 'w-full h-full zoom-1';
+        }
+        
+        function nextImage() {
+            const visibleThumbs = Array.from(document.querySelectorAll('.gallery-thumb:not(.hidden)'));
+            const currentVisibleIndex = visibleThumbs.findIndex(thumb => 
+                parseInt(thumb.dataset.index) === currentImageIndex
+            );
+            
+            if (currentVisibleIndex < visibleThumbs.length - 1) {
+                const nextIndex = parseInt(visibleThumbs[currentVisibleIndex + 1].dataset.index);
+                showImage(nextIndex);
+            } else {
+                const firstIndex = parseInt(visibleThumbs[0].dataset.index);
+                showImage(firstIndex);
+            }
+        }
+        
+        function previousImage() {
+            const visibleThumbs = Array.from(document.querySelectorAll('.gallery-thumb:not(.hidden)'));
+            const currentVisibleIndex = visibleThumbs.findIndex(thumb => 
+                parseInt(thumb.dataset.index) === currentImageIndex
+            );
+            
+            if (currentVisibleIndex > 0) {
+                const prevIndex = parseInt(visibleThumbs[currentVisibleIndex - 1].dataset.index);
+                showImage(prevIndex);
+            } else {
+                const lastIndex = parseInt(visibleThumbs[visibleThumbs.length - 1].dataset.index);
+                showImage(lastIndex);
+            }
+        }
+        
+        function zoomIn() {
+            if (currentZoom < 3) {
+                currentZoom++;
+                const currentImageEl = document.getElementById('currentImage');
+                currentImageEl.className = `w-full h-full zoom-${currentZoom}`;
+            }
+        }
+        
+        function zoomOut() {
+            if (currentZoom > 1) {
+                currentZoom--;
+                const currentImageEl = document.getElementById('currentImage');
+                currentImageEl.className = `w-full h-full zoom-${currentZoom}`;
+            }
+        }
+        
+        function openFullscreen() {
+            const modal = document.getElementById('fullscreenModal');
+            const fullscreenContent = document.getElementById('fullscreenContent');
+            
+            const currentImageEl = document.getElementById('currentImage');
+            const clonedSvg = currentImageEl.cloneNode(true);
+            clonedSvg.className = 'w-full h-auto max-h-full';
+            
+            fullscreenContent.innerHTML = '';
+            fullscreenContent.appendChild(clonedSvg);
+            modal.style.display = 'block';
+        }
+        
+        function closeFullscreen() {
+            document.getElementById('fullscreenModal').style.display = 'none';
+        }
+        
+        function playVideo() {
+            alert(currentLanguage === 'pt' ? 
+                'Vídeo do empreendimento será reproduzido.' : 
+                'Development video will play.');
+        }
+        
+        function submitForm(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // Simulate form submission
+            alert(currentLanguage === 'pt' ? 
+                'Obrigado pelo seu interesse! Entraremos em contacto em breve.' : 
+                'Thank you for your interest! We will contact you soon.');
+            
+            event.target.reset();
+        }
+        
+        // Initialize gallery when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeGallery();
+            
+            // Navbar scroll behavior
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                
+                // Show/hide back to top button
+                if (scrollTop > 500) {
+                    backToTop.classList.add('active');
+                } else {
+                    backToTop.classList.remove('active');
+                }
+                
+                // Hide navbar on scroll down, show on scroll up
+                if (scrollTop > lastScrollTop && scrollTop > 200) {
+                    navbar.classList.add('navbar-hidden');
+                } else {
+                    navbar.classList.remove('navbar-hidden');
+                }
+                lastScrollTop = scrollTop;
+            });
+            
+            // Back to top functionality
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Mobile menu toggle
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+        });
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const fullscreenModal = document.getElementById('fullscreenModal');
+            if (event.target === fullscreenModal) {
+                closeFullscreen();
+            }
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                previousImage();
+            } else if (event.key === 'ArrowRight') {
+                nextImage();
+            } else if (event.key === 'Escape') {
+                closeFullscreen();
+            } else if (event.key === '+' || event.key === '=') {
+                zoomIn();
+            } else if (event.key === '-') {
+                zoomOut();
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
